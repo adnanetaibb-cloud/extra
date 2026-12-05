@@ -83,7 +83,33 @@ export async function POST(request: Request) {
       `Nom : ${fullName}\n` +
       `Téléphone : ${phone.startsWith("+") ? phone : `+${digits}`}` +
       (message ? `\nMessage : ${message}` : "");
-
+// Envoi notification email
+try {
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: 'Agafay Hamdan Desert <onboarding@resend.dev>',
+      to: ['agafayhamdandesert@gmail.com'],
+      subject: `Nouvelle réservation - ${fullName} - ${itemTitle}`,
+      html: `
+        <h2>Nouvelle réservation !</h2>
+        <p><b>Nom:</b> ${fullName}</p>
+        <p><b>Téléphone:</b> ${phone}</p>
+        <p><b>Email client:</b> ${email || 'Non fourni'}</p>
+        <p><b>Activité / Pack:</b> ${itemTitle} (${itemType})</p>
+        <p><b>Date:</b> ${date} à ${time}</p>
+        <p><b>Personnes:</b> ${adults} adultes, ${children} enfants</p>
+        <p><b>Message:</b> ${message || '-'}</p>
+      `
+    })
+  });
+} catch (e) {
+  console.log('Email non envoyé', e);
+}
     return NextResponse.json({
       ok: true,
       reference,
