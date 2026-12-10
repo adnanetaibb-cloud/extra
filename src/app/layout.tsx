@@ -38,6 +38,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [settings?.ogImage ?? "/images/hero-agafay.jpg"],
     },
     robots: { index: true, follow: true },
+      verification: {
+    google: "1e6Ox8Sv3JQq4cl_4020JIbppnFRgRYDsFxVmiXT7Q8",
+  },
   };
 }
 
